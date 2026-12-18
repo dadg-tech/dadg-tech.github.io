@@ -1,0 +1,314 @@
+{
+  "generatedAt": "2026-12-18T09:06:28.697Z",
+  "repos": [
+    {
+      "id": 1430299267,
+      "name": "vkusvill-codex-marketplace",
+      "description": "Codex plugin for comparing grocery prices, building a VkusVill cart and sharing it with a link.",
+      "html_url": "https://github.com/dadg-tech/vkusvill-codex-marketplace",
+      "homepage": "https://dadg-tech.github.io/vkusvill-codex-marketplace/",
+      "fork": false,
+      "language": "Python",
+      "stargazers_count": 0,
+      "updated_at": "2026-12-18T06:03:58Z",
+      "pushed_at": "2026-12-18T07:40:21Z",
+      "topics": [
+        "codex-plugin",
+        "grocery-shopping",
+        "mcp",
+        "openai-codex",
+        "price-comparison",
+        "vkusvill"
+      ]
+    },
+    {
+      "id": 1492675709,
+      "name": "checkin-mcp",
+      "description": "Read-only MCP server for Check-in. Search service records, review car expenses and check when maintenance is due.",
+      "html_url": "https://github.com/dadg-tech/checkin-mcp",
+      "homepage": "https://dadg-tech.github.io/checkin-mcp/",
+      "fork": false,
+      "language": "Go",
+      "stargazers_count": 0,
+      "updated_at": "2026-12-18T06:03:55Z",
+      "pushed_at": "2026-12-18T07:40:21Z",
+      "topics": [
+        "car-maintenance",
+        "expense-tracker",
+        "go",
+        "mcp-server",
+        "model-context-protocol",
+        "sqlite"
+      ]
+    },
+    {
+      "id": 1497899955,
+      "name": "handy-ru-mlx",
+      "description": "100% local Russian/English developer voice dictation stack for macOS Apple Silicon: Handy + GigaAM v2 + fast Qwen3-4B MLX editor with safety guard & RU IT dictionary",
+      "html_url": "https://github.com/dadg-tech/handy-ru-mlx",
+      "homepage": "https://dadg-tech.github.io/handy-ru-mlx/",
+      "fork": false,
+      "language": "Python",
+      "stargazers_count": 0,
+      "updated_at": "2026-12-18T06:03:52Z",
+      "pushed_at": "2026-12-18T07:40:21Z",
+      "topics": [
+        "apple-silicon",
+        "developer-tools",
+        "local-llm",
+        "macos",
+        "mlx",
+        "qwen",
+        "russian",
+        "speech-to-text",
+        "voice-dictation"
+      ]
+    },
+    {
+      "id": 1500525724,
+      "name": "local-kb",
+      "description": "Local multi-repo knowledge base CLI, hybrid FTS5 + sqlite-vec index, git-drift detection, and MCP stdio server for AI coding agents",
+      "html_url": "https://github.com/dadg-tech/local-kb",
+      "homepage": null,
+      "fork": false,
+      "language": "JavaScript",
+      "stargazers_count": 0,
+      "updated_at": "2026-12-18T06:03:46Z",
+      "pushed_at": "2026-12-18T07:40:21Z",
+      "topics": [
+        "ai-agents",
+        "developer-tools",
+        "knowledge-base",
+        "mcp",
+        "mcp-server",
+        "nodejs",
+        "sqlite",
+        "sqlite-vec"
+      ]
+    },
+    {
+      "id": 1500528156,
+      "name": "LocalLLMBar",
+      "description": "Native macOS Apple Silicon menubar monitor for local MLX, Ollama, llama.cpp & LM Studio models in Unified Memory with one-click unload and restart",
+      "html_url": "https://github.com/dadg-tech/LocalLLMBar",
+      "homepage": null,
+      "fork": false,
+      "language": "Swift",
+      "stargazers_count": 0,
+      "updated_at": "2026-12-18T06:03:44Z",
+      "pushed_at": "2026-12-18T07:40:21Z",
+      "topics": [
+        "apple-silicon",
+        "llama-cpp",
+        "local-llm",
+        "macos",
+        "menubar",
+        "mlx",
+        "ollama",
+        "swift"
+      ]
+    },
+    {
+      "id": 1500540820,
+      "name": "sync-harnesses",
+      "description": "Zero-dependency idempotent CLI to sync rules and MCP configs across Claude Code, Codex, Cursor, OpenCode, and Gemini CLI",
+      "html_url": "https://github.com/dadg-tech/sync-harnesses",
+      "homepage": null,
+      "fork": false,
+      "language": "JavaScript",
+      "stargazers_count": 0,
+      "updated_at": "2026-12-18T06:03:41Z",
+      "pushed_at": "2026-12-18T07:40:21Z",
+      "topics": [
+        "ai-agents",
+        "claude-code",
+        "cli",
+        "codex",
+        "cursor",
+        "developer-tools",
+        "mcp",
+        "nodejs"
+      ]
+    },
+    {
+      "id": 1501706491,
+      "name": "homebrew-tap",
+      "description": "Homebrew tap for DADG Labs macOS apps and CLI tools",
+      "html_url": "https://github.com/dadg-tech/homebrew-tap",
+      "homepage": null,
+      "fork": false,
+      "language": "Ruby",
+      "stargazers_count": 0,
+      "updated_at": "2026-12-18T07:39:58Z",
+      "pushed_at": "2026-12-18T07:39:54Z",
+      "topics": []
+    },
+    {
+      "id": 1497909223,
+      "name": "macos-dev-dotfiles",
+      "description": "Modern macOS Apple Silicon developer dotfiles: Brewfile, Ghostty, Zsh (+fzf worktree picker), Git (delta + difftastic), Atuin & modular Neovim",
+      "html_url": "https://github.com/dadg-tech/macos-dev-dotfiles",
+      "homepage": "https://dadg-tech.github.io/macos-dev-dotfiles/",
+      "fork": false,
+      "language": "Shell",
+      "stargazers_count": 0,
+      "updated_at": "2026-12-18T06:03:57Z",
+      "pushed_at": "2026-12-18T06:29:39Z",
+      "topics": [
+        "apple-silicon",
+        "atuin",
+        "dotfiles",
+        "ghostty",
+        "git-worktree",
+        "homebrew",
+        "macos",
+        "neovim",
+        "zsh"
+      ]
+    },
+    {
+      "id": 1500512739,
+      "name": "tg-support-bot",
+      "description": "Self-hosted single-owner Telegram support inbox template in Go + SQLite",
+      "html_url": "https://github.com/dadg-tech/tg-support-bot",
+      "homepage": null,
+      "fork": false,
+      "language": "Go",
+      "stargazers_count": 0,
+      "updated_at": "2026-12-18T06:03:54Z",
+      "pushed_at": "2026-12-18T06:29:31Z",
+      "topics": [
+        "docker",
+        "go",
+        "self-hosted",
+        "sqlite",
+        "support-bot",
+        "telegram-bot"
+      ]
+    },
+    {
+      "id": 1500539686,
+      "name": "kb-studio",
+      "description": "Zero-dependency local Web UI inspector for local-kb vaults: interactive SVG knowledge graph, git-drift dashboard, and L0/L1/L2 token budget playground",
+      "html_url": "https://github.com/dadg-tech/kb-studio",
+      "homepage": null,
+      "fork": false,
+      "language": "JavaScript",
+      "stargazers_count": 0,
+      "updated_at": "2026-12-18T06:03:50Z",
+      "pushed_at": "2026-12-18T06:29:22Z",
+      "topics": [
+        "ai-agents",
+        "developer-tools",
+        "knowledge-base",
+        "local-kb",
+        "nodejs",
+        "visualization"
+      ]
+    },
+    {
+      "id": 1500554961,
+      "name": "kb-voice",
+      "description": "Zero-dependency Python bridge from local voice dictation (handy-ru-mlx / MLX / Whisper / clipboard) to structured no-prose local-kb notes",
+      "html_url": "https://github.com/dadg-tech/kb-voice",
+      "homepage": null,
+      "fork": false,
+      "language": "Python",
+      "stargazers_count": 0,
+      "updated_at": "2026-12-18T06:03:48Z",
+      "pushed_at": "2026-12-18T06:29:17Z",
+      "topics": [
+        "apple-silicon",
+        "knowledge-base",
+        "local-kb",
+        "local-llm",
+        "mlx",
+        "python",
+        "voice-dictation"
+      ]
+    },
+    {
+      "id": 1500557603,
+      "name": "kb-drift-check",
+      "description": "Zero-dependency git hook and GitHub Action to detect local-kb contract and note drift on push or PR without LLM calls",
+      "html_url": "https://github.com/dadg-tech/kb-drift-check",
+      "homepage": null,
+      "fork": false,
+      "language": "JavaScript",
+      "stargazers_count": 0,
+      "updated_at": "2026-12-18T06:03:46Z",
+      "pushed_at": "2026-12-18T06:29:13Z",
+      "topics": [
+        "cli",
+        "developer-tools",
+        "git-hooks",
+        "github-actions",
+        "knowledge-base",
+        "local-kb",
+        "nodejs"
+      ]
+    },
+    {
+      "id": 1500571993,
+      "name": "ai-usage-report",
+      "description": "Zero-dependency, 100% offline CLI for aggregating local AI coding usage (T3 Code, Codex, Claude Code, OpenCode) without sending transcripts to the cloud",
+      "html_url": "https://github.com/dadg-tech/ai-usage-report",
+      "homepage": null,
+      "fork": false,
+      "language": "JavaScript",
+      "stargazers_count": 0,
+      "updated_at": "2026-12-18T06:03:43Z",
+      "pushed_at": "2026-12-17T11:34:46Z",
+      "topics": [
+        "ai-usage",
+        "claude-code",
+        "cli",
+        "codex",
+        "nodejs",
+        "offline",
+        "opencode",
+        "privacy"
+      ]
+    },
+    {
+      "id": 1500549594,
+      "name": "kb-digest",
+      "description": "Zero-dependency CLI that extracts candidate local-kb ADR and gotcha note drafts from git log history offline",
+      "html_url": "https://github.com/dadg-tech/kb-digest",
+      "homepage": null,
+      "fork": false,
+      "language": "JavaScript",
+      "stargazers_count": 0,
+      "updated_at": "2026-12-18T06:03:49Z",
+      "pushed_at": "2026-12-17T11:06:40Z",
+      "topics": [
+        "adr",
+        "cli",
+        "developer-tools",
+        "git",
+        "knowledge-base",
+        "local-kb",
+        "nodejs"
+      ]
+    },
+    {
+      "id": 1500522002,
+      "name": "stack-run",
+      "description": "Zero-dependency bounded-output command runner for AI coding agents — keeps full logs on disk without flooding context",
+      "html_url": "https://github.com/dadg-tech/stack-run",
+      "homepage": null,
+      "fork": false,
+      "language": "Python",
+      "stargazers_count": 0,
+      "updated_at": "2026-12-18T06:03:53Z",
+      "pushed_at": "2026-12-17T10:41:38Z",
+      "topics": [
+        "ai-agents",
+        "cli",
+        "developer-tools",
+        "llm-tools",
+        "python"
+      ]
+    }
+  ]
+}

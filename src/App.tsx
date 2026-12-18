@@ -5,6 +5,7 @@ import { Hero } from './components/Hero';
 import { OgreDancer } from './components/OgreDancer';
 import { Projects } from './components/Projects';
 import { useAudioBeat } from './hooks/useAudioBeat';
+import { useDadgRepos } from './hooks/useDadgRepos';
 import { SITE_COPY } from './config/site';
 import {
   getInitialLocale,
@@ -25,6 +26,7 @@ export function App() {
   const [activeTab, setActiveTab] = useState<TaskTabId>(getInitialTaskTab);
 
   const [paletteOpen, setPaletteOpen] = useState(false);
+  const { repos, loading, error } = useDadgRepos();
   const { heroRef, prepareAudio } = useAudioBeat(ogreMode && musicPlaying);
   const audioRef = useRef<HTMLAudioElement | null>(null);
 
@@ -147,12 +149,20 @@ export function App() {
           musicPlaying={musicPlaying}
           onToggleMusic={handleToggleMusic}
         />
-        <Projects locale={locale} activeTab={activeTab} onChangeTab={handleSelectTab} />
+        <Projects
+          locale={locale}
+          activeTab={activeTab}
+          onChangeTab={handleSelectTab}
+          repos={repos}
+          loading={loading}
+          error={error}
+        />
       </div>
       <Footer locale={locale} />
       <CommandPalette
         open={paletteOpen}
         locale={locale}
+        repos={repos}
         musicPlaying={musicPlaying}
         onClose={() => setPaletteOpen(false)}
         onToggleOgreMode={handleToggleOgreMode}

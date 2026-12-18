@@ -1,22 +1,24 @@
 import { ChevronRight, ExternalLink } from 'lucide-react';
 import { useEffect, useRef, useState, type KeyboardEvent } from 'react';
+import { compareReposByActivity, getRepoActivity } from '../api/github';
 import { SITE_COPY, SITE_LINKS } from '../config/site';
 import { SHOWCASE_ITEMS, type ShowcaseItem } from '../data/showcase';
 import { TECH_STACK } from '../data/techStack';
-import { useDadgRepos } from '../hooks/useDadgRepos';
+import type { UseDadgReposState } from '../hooks/useDadgRepos';
 import type { Locale } from '../i18n/locale';
+import { formatUpdatedAt } from '../lib/date';
 import { TASK_TAB_IDS, type TaskTabId } from '../lib/tabs';
 import { RepoCard } from './RepoCard';
 import { SectionTitle } from './SectionTitle';
 import { TechStack } from './TechStack';
 
-type ProjectsProps = {
+type ProjectsProps = UseDadgReposState & {
   locale: Locale;
   activeTab: TaskTabId;
   onChangeTab: (tab: TaskTabId) => void;
 };
 
-export function Projects({ locale, activeTab, onChangeTab }: ProjectsProps) {
+export function Projects({ locale, activeTab, onChangeTab, repos, loading, error }: ProjectsProps) {
   const copy = SITE_COPY[locale].projects;
   const [selectedTech, setSelectedTech] = useState<string | null>(null);
 
@@ -104,6 +106,9 @@ export function Projects({ locale, activeTab, onChangeTab }: ProjectsProps) {
               />
               <OpenSourceRepos
                 locale={locale}
+                repos={repos}
+                loading={loading}
+                error={error}
                 selectedTech={selectedTech}
                 onReset={() => {
                   setSelectedTech(null);
@@ -191,20 +196,26 @@ function InstallSnippet({ command, locale }: { command: string; locale: Locale }
   );
 }
 
-function OpenSourceRepos({ locale, selectedTech, onReset }: {
+function OpenSourceRepos({ locale, selectedTech, onReset, repos, loading, error }: UseDadgReposState & {
   locale: Locale;
   selectedTech: string | null;
   onReset: () => void;
 }) {
-  const { repos, loading, error } = useDadgRepos();
+  const [sort, setSort] = useState<'recent' | 'stars'>('recent');
   const copy = SITE_COPY[locale].projects;
   const ru = locale === 'ru';
   const tech = TECH_STACK.find(({ id }) => id === selectedTech);
+  const recentRepos = [...repos].sort(compareReposByActivity);
+  const latestRepo = recentRepos[0];
+  const totalStars = repos.reduce((total, repo) => total + repo.stargazers_count, 0);
   const matchingRepos = tech
-    ? repos.filter(({ language, name, description }) =>
-        tech.repoKeywords.test(`${language ?? ''} ${name.replace(/_/g, ' ')} ${description ?? ''}`),
+    ? recentRepos.filter(({ language, name, description, topics }) =>
+        tech.repoKeywords.test(`${language ?? ''} ${name.replace(/_/g, ' ')} ${description ?? ''} ${topics.join(' ')}`),
       )
-    : repos;
+    : recentRepos;
+  if (sort === 'stars') {
+    matchingRepos.sort((a, b) => b.stargazers_count - a.stargazers_count || compareReposByActivity(a, b));
+  }
   const emptyMessage = tech ? (ru ? 'По этому фильтру репозиториев нет.' : 'No repos match this filter.') : copy.repoEmpty;
 
   return (
@@ -212,6 +223,26 @@ function OpenSourceRepos({ locale, selectedTech, onReset }: {
       <h3 className="mb-4 font-display text-lg font-bold uppercase tracking-wider text-ink/80">
         {copy.openSourceTitle}
       </h3>
+      {latestRepo && (
+        <div className="mb-3 flex flex-wrap items-center justify-between gap-2 rounded-md border border-line/60 bg-void/60 px-3 py-2">
+          <p className="flex min-w-0 flex-wrap items-baseline gap-x-3 gap-y-1 text-xs text-ink/80">
+            <span>{repos.length} {ru ? 'реп.' : 'repos'}</span>
+            <span>{totalStars} ★</span>
+            <span className="min-w-0 break-words">
+              {ru ? 'Последний пуш' : 'Latest push'} · <span className="text-neon">{latestRepo.name}</span> ·{' '}
+              {formatUpdatedAt(getRepoActivity(latestRepo), locale)}
+            </span>
+          </p>
+          <div role="group" aria-label={ru ? 'Сортировка' : 'Sort repositories'} className="flex gap-1">
+            <button type="button" className={`top-pill ${sort === 'recent' ? 'is-active' : ''}`} aria-pressed={sort === 'recent'} onClick={() => setSort('recent')}>
+              {ru ? 'Свежие' : 'Recent'}
+            </button>
+            <button type="button" className={`top-pill ${sort === 'stars' ? 'is-active' : ''}`} aria-pressed={sort === 'stars'} onClick={() => setSort('stars')}>
+              {ru ? 'По ★' : 'Stars'}
+            </button>
+          </div>
+        </div>
+      )}
       {tech && (
         <div className="repo-filter">
           <span>{tech.name[locale]}</span>
