@@ -30,6 +30,7 @@ export const SHOWCASE_ITEMS: ShowcaseItem[] = [
       ru: 'Гараж и дневник обслуживания авто в Telegram: история ТО, заправки, аналитика расходов и совместный доступ к машине с семьёй.',
     },
     stack: ['Go', 'React', 'SQLite', 'MCP'],
+    href: 'https://dadg-tech.github.io/checkin-mcp/',
   },
   {
     id: 'skazka-obo-mne',
@@ -52,24 +53,67 @@ export const SHOWCASE_ITEMS: ShowcaseItem[] = [
     stack: ['TypeScript', 'Next.js', 'FastAPI', 'Cloudflare'],
   },
   {
+    id: 'local-ai-macos',
+    name: {
+      en: 'Local AI & macOS',
+      ru: 'Локальный AI и macOS',
+    },
+    category: {
+      en: 'Open Source · Apple Silicon',
+      ru: 'Open Source · Apple Silicon',
+    },
+    status: {
+      en: 'Active',
+      ru: 'В работе',
+    },
+    description: {
+      en: 'Native Apple Silicon tools for local models: LocalLLMBar menu bar monitor, handy-ru-mlx offline voice dictation, and modern macOS dotfiles.',
+      ru: 'Нативные утилиты под Apple Silicon для локальных моделей: монитор LocalLLMBar, офлайн-диктовка handy-ru-mlx и современные dotfiles.',
+    },
+    stack: ['Swift', 'Python', 'MLX', 'Apple Silicon'],
+    href: 'https://dadg-tech.github.io/handy-ru-mlx/',
+  },
+  {
+    id: 'local-kb-suite',
+    name: {
+      en: 'local-kb & Agent Suite',
+      ru: 'local-kb и агентные CLI',
+    },
+    category: {
+      en: 'Open Tools · Knowledge & CLI',
+      ru: 'Открытые утилиты · Знания и CLI',
+    },
+    status: {
+      en: 'Active',
+      ru: 'В работе',
+    },
+    description: {
+      en: 'Multi-repo knowledge base (local-kb, kb-studio, kb-voice, kb-drift-check, kb-digest) plus zero-dependency agent CLIs: sync-harnesses, ai-usage-report, stack-run.',
+      ru: 'Локальная база знаний по репам (local-kb, kb-studio, kb-voice, kb-drift-check, kb-digest) и zero-dependency CLI для AI-агентов: sync-harnesses, ai-usage-report, stack-run.',
+    },
+    stack: ['Node.js', 'SQLite', 'Python', 'MCP'],
+    href: 'https://github.com/dadg-tech/local-kb',
+  },
+  {
     id: 'ai-mcp-tools',
     name: {
-      en: 'AI & MCP Tooling',
-      ru: 'AI и MCP-инструменты',
+      en: 'MCP & Codex Plugins',
+      ru: 'MCP и плагины Codex',
     },
     category: {
       en: 'Open Tools · Integrations',
       ru: 'Открытые утилиты · Интеграции',
     },
     status: {
-      en: 'In Progress',
-      ru: 'Развиваем',
+      en: 'Active',
+      ru: 'В работе',
     },
     description: {
-      en: 'Local-first Model Context Protocol servers, agent workflows, and zero-friction developer utilities built for everyday use.',
-      ru: 'Локальные MCP-серверы, агентные воркфлоу и удобные утилиты для разработчиков на каждый день без лишней обвязки.',
+      en: 'Local-first Model Context Protocol servers and Codex plugins built for real daily workflows — from Check-in garage records to VkusVill cart comparison.',
+      ru: 'Локальные MCP-серверы и плагины для Codex под реальные бытовые задачи — от гаража Check-in до сравнения цен и корзины во ВкусВилле.',
     },
-    stack: ['Python', 'TypeScript', 'MCP', 'CLI'],
+    stack: ['Go', 'TypeScript', 'Codex', 'MCP'],
+    href: 'https://dadg-tech.github.io/vkusvill-codex-marketplace/',
   },
   {
     id: 'self-hosted-infra',
@@ -86,9 +130,10 @@ export const SHOWCASE_ITEMS: ShowcaseItem[] = [
       ru: 'Лаборатория',
     },
     description: {
-      en: 'Pragmatic BYOC VPS deployment tooling, lightweight Telegram bots, and Docker-first automation without enterprise bloat.',
-      ru: 'Прагматичный деплой на свои VPS (BYOC), лёгкие Telegram-боты и Docker-автоматизация без энтерпрайзного усложнения.',
+      en: 'Pragmatic BYOC VPS deployment tooling, lightweight Telegram bots (tg-support-bot), and Docker-first automation without enterprise bloat.',
+      ru: 'Прагматичный деплой на свои VPS (BYOC), лёгкие Telegram-боты (tg-support-bot) и Docker-автоматизация без энтерпрайзного усложнения.',
     },
-    stack: ['Python', 'Docker', 'Linux', 'GitHub Actions'],
+    stack: ['Go', 'Python', 'Docker', 'GitHub Actions'],
+    href: 'https://github.com/dadg-tech/tg-support-bot',
   },
 ];

@@ -9,7 +9,7 @@ export type GitHubRepo = {
   updated_at: string;
 };
 
-const REPOS_URL = 'https://api.github.com/orgs/dadg-tech/repos';
+const REPOS_URL = 'https://api.github.com/orgs/dadg-tech/repos?per_page=100';
 const HIDDEN_REPOS = new Set([
   '.github',
   'dadg-tech.github.io',
