@@ -1,81 +1,234 @@
 import { ChevronRight, ExternalLink } from 'lucide-react';
+import { useEffect, useRef, useState, type KeyboardEvent } from 'react';
 import { SITE_COPY, SITE_LINKS } from '../config/site';
-import { SHOWCASE_ITEMS } from '../data/showcase';
+import { SHOWCASE_ITEMS, type ShowcaseItem } from '../data/showcase';
+import { TECH_STACK } from '../data/techStack';
 import { useDadgRepos } from '../hooks/useDadgRepos';
 import type { Locale } from '../i18n/locale';
+import { TASK_TAB_IDS, type TaskTabId } from '../lib/tabs';
 import { RepoCard } from './RepoCard';
 import { SectionTitle } from './SectionTitle';
+import { TechStack } from './TechStack';
 
 type ProjectsProps = {
   locale: Locale;
+  activeTab: TaskTabId;
+  onChangeTab: (tab: TaskTabId) => void;
 };
 
-export function Projects({ locale }: ProjectsProps) {
-  const { repos, loading, error } = useDadgRepos();
+export function Projects({ locale, activeTab, onChangeTab }: ProjectsProps) {
   const copy = SITE_COPY[locale].projects;
+  const [selectedTech, setSelectedTech] = useState<string | null>(null);
+
+  function handleTabKey(event: KeyboardEvent<HTMLButtonElement>, index: number) {
+    const last = TASK_TAB_IDS.length - 1;
+    const isStacked =
+      typeof window !== 'undefined' && window.matchMedia('(max-width: 639px)').matches;
+    let targetIndex: number;
+    switch (event.key) {
+      case 'ArrowLeft':
+        targetIndex = index === 0 ? last : index - 1;
+        break;
+      case 'ArrowRight':
+        targetIndex = index === last ? 0 : index + 1;
+        break;
+      case 'ArrowUp':
+        if (!isStacked) return;
+        targetIndex = index === 0 ? last : index - 1;
+        break;
+      case 'ArrowDown':
+        if (!isStacked) return;
+        targetIndex = index === last ? 0 : index + 1;
+        break;
+      case 'Home':
+        targetIndex = 0;
+        break;
+      case 'End':
+        targetIndex = last;
+        break;
+      default:
+        return;
+    }
+    event.preventDefault();
+    const target = TASK_TAB_IDS[targetIndex]!;
+    onChangeTab(target);
+    document.getElementById(`task-tab-${target}`)?.focus();
+  }
 
   return (
     <section id="projects" className="scroll-mt-8">
       <SectionTitle>{copy.sectionTitle}</SectionTitle>
-      <div className="grid gap-4 md:grid-cols-2">
-        {SHOWCASE_ITEMS.map((item) => (
-          <article key={item.id} className="project-card group items-start">
-            <div className="min-w-0">
-              <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs uppercase tracking-wider text-ink/60">
-                <span>{item.category[locale]}</span>
-                <span className="text-line">|</span>
-                <span className="text-neon">{item.status[locale]}</span>
-              </div>
-              <h3 className="mt-2 truncate font-display text-xl font-bold text-neon sm:text-2xl">
-                {item.name[locale]}
-              </h3>
-              <p className="mt-3 text-sm leading-6 text-ink/72 sm:text-base">
-                {item.description[locale]}
-              </p>
-              <div className="mt-4 flex flex-wrap items-center gap-2 text-xs text-ink/68">
-                {item.stack.map((tech) => (
-                  <span
-                    key={tech}
-                    className="rounded border border-line/60 bg-void/60 px-2 py-0.5"
-                  >
-                    {tech}
-                  </span>
-                ))}
-              </div>
-            </div>
-            {item.href && (
-              <a
-                className="repo-link"
-                href={item.href}
-                aria-label={copy.openProject(item.name[locale])}
-              >
-                <ExternalLink className="h-5 w-5" />
-              </a>
-            )}
-          </article>
+      <div role="tablist" aria-label={copy.sectionTitle} className="grid gap-3 sm:grid-cols-3">
+        {TASK_TAB_IDS.map((tab, index) => (
+          <button
+            key={tab}
+            type="button"
+            role="tab"
+            id={`task-tab-${tab}`}
+            aria-controls={`task-panel-${tab}`}
+            aria-selected={tab === activeTab}
+            aria-describedby={`task-description-${tab}`}
+            tabIndex={tab === activeTab ? 0 : -1}
+            className="task-tab"
+            onClick={() => onChangeTab(tab)}
+            onKeyDown={(event) => handleTabKey(event, index)}
+          >
+            <span className="font-display font-bold">{copy.tabs[tab].label}</span>
+            <span id={`task-description-${tab}`} className="mt-1 block text-xs leading-relaxed text-ink/80" aria-hidden="true">
+              {copy.tabs[tab].description}
+            </span>
+          </button>
         ))}
       </div>
-
-      {!loading && !error && repos.length > 0 && (
-        <div className="mt-10">
-          <h3 className="mb-4 font-display text-lg font-bold uppercase tracking-wider text-ink/80">
-            {copy.openSourceTitle}
-          </h3>
-          <div className="space-y-3">
-            {repos.map((repo) => (
-              <RepoCard key={repo.id} repo={repo} locale={locale} />
+      {TASK_TAB_IDS.map((tab) => (
+        <div
+          key={tab}
+          role="tabpanel"
+          id={`task-panel-${tab}`}
+          aria-labelledby={`task-tab-${tab}`}
+          tabIndex={0}
+          hidden={tab !== activeTab}
+          className="mt-6 space-y-8"
+        >
+          <div className="grid gap-4 md:grid-cols-2">
+            {SHOWCASE_ITEMS.filter((item) => item.tab === tab).map((item) => (
+              <ShowcaseCard key={item.id} item={item} locale={locale} />
             ))}
           </div>
+          {tab === 'developers' && tab === activeTab && (
+            <>
+              <TechStack
+                locale={locale}
+                selectedTech={selectedTech}
+                onToggleTech={(id) => setSelectedTech((selected) => selected === id ? null : id)}
+              />
+              <OpenSourceRepos
+                locale={locale}
+                selectedTech={selectedTech}
+                onReset={() => {
+                  setSelectedTech(null);
+                  document.getElementById(`tech-filter-${selectedTech}`)?.focus({ preventScroll: true });
+                }}
+              />
+            </>
+          )}
+        </div>
+      ))}
+    </section>
+  );
+}
+
+function ShowcaseCard({ item, locale }: { item: ShowcaseItem; locale: Locale }) {
+  const details = (
+    <>
+      <p className="text-sm leading-6 text-ink/80">{item.techSummary[locale]}</p>
+      <ul className="mt-3 flex flex-wrap gap-2 text-xs text-ink/80">
+        {item.stack.map((tech) => (
+          <li key={tech} className="rounded border border-line/60 bg-void/60 px-2 py-0.5">{tech}</li>
+        ))}
+      </ul>
+      {item.installCmd && <InstallSnippet command={item.installCmd} locale={locale} />}
+      {item.href && item.ctaLabel && (
+        <a className="mt-3 inline-flex items-center gap-2 text-sm font-semibold text-neon hover:underline" href={item.href}>
+          {item.ctaLabel[locale]}
+          <ExternalLink className="h-4 w-4 shrink-0" aria-hidden="true" />
+        </a>
+      )}
+    </>
+  );
+
+  return (
+    <article className="project-card items-start">
+      <div className="min-w-0">
+        <div className="flex flex-wrap gap-x-3 gap-y-1 text-xs uppercase tracking-wider text-ink/60">
+          <span>{item.platform[locale]}</span>
+          <span className="text-neon">{item.status[locale]}</span>
+        </div>
+        <h3 className="mt-2 font-display text-xl font-bold text-neon sm:text-2xl">{item.name[locale]}</h3>
+        <p className="mt-2 text-sm leading-6 text-ink/80">{item.description[locale]}</p>
+        {item.tab === 'developers' ? (
+          <div className="mt-4 border-t border-line pt-3">{details}</div>
+        ) : (
+          <details className="disclosure-box mt-4">
+            <summary className="cursor-pointer text-sm font-semibold text-neon">{SITE_COPY[locale].projects.disclosure}</summary>
+            <div className="mt-3">{details}</div>
+          </details>
+        )}
+      </div>
+    </article>
+  );
+}
+
+function InstallSnippet({ command, locale }: { command: string; locale: Locale }) {
+  const [status, setStatus] = useState<'idle' | 'copied' | 'failed'>('idle');
+  const timer = useRef(0);
+  const ru = locale === 'ru';
+
+  useEffect(() => () => window.clearTimeout(timer.current), []);
+
+  async function copyCommand() {
+    try {
+      await navigator.clipboard.writeText(command);
+      setStatus('copied');
+    } catch {
+      setStatus('failed');
+    }
+    window.clearTimeout(timer.current);
+    timer.current = window.setTimeout(() => setStatus('idle'), 1800);
+  }
+
+  return (
+    <div className="install-snippet">
+      <code>{command}</code>
+      <button type="button" className="top-pill" onClick={copyCommand}>
+        <span aria-live="polite">
+          {status === 'copied' ? (ru ? 'Скопировано ✓' : 'Copied ✓')
+            : status === 'failed' ? (ru ? 'Не удалось' : 'Copy failed')
+            : (ru ? 'Копировать' : 'Copy')}
+        </span>
+      </button>
+    </div>
+  );
+}
+
+function OpenSourceRepos({ locale, selectedTech, onReset }: {
+  locale: Locale;
+  selectedTech: string | null;
+  onReset: () => void;
+}) {
+  const { repos, loading, error } = useDadgRepos();
+  const copy = SITE_COPY[locale].projects;
+  const ru = locale === 'ru';
+  const tech = TECH_STACK.find(({ id }) => id === selectedTech);
+  const matchingRepos = tech
+    ? repos.filter(({ language, name, description }) =>
+        tech.repoKeywords.test(`${language ?? ''} ${name.replace(/_/g, ' ')} ${description ?? ''}`),
+      )
+    : repos;
+  const emptyMessage = tech ? (ru ? 'По этому фильтру репозиториев нет.' : 'No repos match this filter.') : copy.repoEmpty;
+
+  return (
+    <section>
+      <h3 className="mb-4 font-display text-lg font-bold uppercase tracking-wider text-ink/80">
+        {copy.openSourceTitle}
+      </h3>
+      {tech && (
+        <div className="repo-filter">
+          <span>{tech.name[locale]}</span>
+          <button type="button" onClick={onReset}>{ru ? 'Сбросить' : 'Reset'}</button>
         </div>
       )}
-
+      {matchingRepos.length > 0 ? (
+        <div className="space-y-3">
+          {matchingRepos.map((repo) => <RepoCard key={repo.id} repo={repo} locale={locale} />)}
+        </div>
+      ) : (
+        <p role="status" className="status-panel">{loading ? copy.repoLoading : error ? copy.repoError : emptyMessage}</p>
+      )}
       <div className="mt-8 text-center">
-        <a
-          className="inline-flex items-center gap-2 font-mono text-sm font-semibold text-neon transition hover:text-ink"
-          href={SITE_LINKS.github}
-        >
+        <a className="inline-flex items-center gap-2 text-sm font-semibold text-neon hover:underline" href={SITE_LINKS.github}>
           {copy.viewAll}
-          <ChevronRight className="h-4 w-4" />
+          <ChevronRight className="h-4 w-4" aria-hidden="true" />
         </a>
       </div>
     </section>

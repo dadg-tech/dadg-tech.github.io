@@ -140,11 +140,17 @@ body:has(.ogre-mode) {
   box-shadow: 0 0 22px rgba(156, 255, 72, 0.15);
 }
 
-.lang-switch {
+.hero-controls-right {
   position: absolute;
   top: 16px;
   right: 16px;
   z-index: 20;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.lang-switch {
   display: inline-flex;
   align-items: center;
   gap: 2px;
@@ -378,5 +384,323 @@ body:has(.ogre-mode) {
     animation-iteration-count: 1 !important;
     scroll-behavior: auto !important;
     transition-duration: 0.01ms !important;
+  }
+}
+
+main {
+  --task-accent: #22b8ff;
+  --task-glow: rgba(34, 184, 255, 0.15);
+}
+
+main.ogre-mode {
+  --task-accent: #9cff48;
+  --task-glow: rgba(156, 255, 72, 0.15);
+}
+
+.ogre-mode .hero-grid {
+  box-shadow: 0 0 calc(27px + 16px * var(--ogre-beat, 0))
+    rgba(156, 255, 72, calc(0.13 + 0.15 * var(--ogre-beat, 0)));
+}
+
+.task-tab,
+.demo-chip,
+.disclosure-box {
+  @apply rounded-md border border-line bg-panel;
+}
+
+.task-tab,
+.demo-chip {
+  @apply min-h-11 px-3 py-2;
+  transition: border-color 180ms ease, box-shadow 180ms ease;
+}
+
+.task-tab {
+  @apply p-3 text-left;
+  color: var(--task-accent);
+}
+
+.disclosure-box {
+  @apply bg-void/60 p-3;
+}
+
+.demo-chip {
+  @apply bg-void text-sm;
+  color: var(--task-accent);
+  color-scheme: dark;
+}
+
+.task-tab:hover,
+.task-tab[aria-selected="true"],
+.demo-chip:hover,
+.demo-chip[aria-pressed="true"] {
+  border-color: var(--task-accent);
+  box-shadow: 0 0 22px var(--task-glow);
+}
+
+.task-tab[aria-selected="true"],
+.demo-chip[aria-pressed="true"] {
+  background-image: linear-gradient(var(--task-glow), var(--task-glow));
+}
+
+#projects :focus-visible {
+  outline: 2px solid var(--task-accent);
+  outline-offset: 3px;
+}
+
+.hero-controls-left {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  z-index: 20;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.top-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 36px;
+  border: 1px solid rgba(76, 128, 166, 0.6);
+  border-radius: 6px;
+  background: rgba(5, 8, 13, 0.82);
+  padding: 6px 11px;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: rgba(230, 241, 255, 0.78);
+  backdrop-filter: blur(6px);
+  transition:
+    border-color 150ms ease,
+    background-color 150ms ease,
+    color 150ms ease,
+    box-shadow 150ms ease;
+}
+
+.top-pill:hover {
+  border-color: var(--task-accent);
+  color: #e6f1ff;
+}
+
+.top-pill.is-active {
+  border-color: var(--task-accent);
+  background: var(--task-glow);
+  color: var(--task-accent);
+  box-shadow: 0 0 18px var(--task-glow);
+}
+
+.top-pill-ogre {
+  border-color: rgba(156, 255, 72, 0.6);
+  color: #9cff48;
+}
+
+.top-pill-ogre.is-active {
+  background: #9cff48;
+  color: #05080d;
+  border-color: #9cff48;
+  box-shadow: 0 0 22px rgba(156, 255, 72, 0.32);
+}
+
+.ogre-mode .hero-grid {
+  background:
+    linear-gradient(rgba(156, 255, 72, 0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(156, 255, 72, 0.08) 1px, transparent 1px),
+    radial-gradient(circle at 15% 16%, rgba(156, 255, 72, 0.14), transparent 18rem),
+    radial-gradient(circle at 88% 18%, rgba(156, 255, 72, 0.1), transparent 14rem),
+    rgba(5, 8, 13, 0.44);
+  background-size: 56px 56px, 56px 56px, auto, auto, auto;
+}
+
+.ogre-mode .project-card,
+.ogre-mode .task-tab {
+  background-color: rgba(7, 17, 29, 0.72);
+}
+
+.ogre-stage {
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  user-select: none;
+}
+
+.ogre-stage-figure {
+  display: block;
+  width: max(100vw, 135vh);
+  flex: none;
+  margin: 0;
+  font-family: 'IBM Plex Mono', 'SFMono-Regular', Consolas, monospace;
+  font-weight: 700;
+  opacity: calc(0.4 + 0.18 * var(--ogre-beat, 0));
+  transform: scale(calc(1.04 + 0.04 * var(--ogre-beat, 0)));
+  filter: drop-shadow(0 0 32px rgba(156, 255, 72, 0.34));
+  transition: opacity 80ms linear, transform 80ms linear;
+}
+
+.hero-grid button:focus-visible,
+.command-palette :focus-visible {
+  outline: 2px solid var(--task-accent);
+  outline-offset: 3px;
+}
+
+.hero-logo {
+  position: relative;
+  width: fit-content;
+  margin: 0 auto 1.75rem;
+}
+
+.hero-logo-button {
+  display: block;
+  border-radius: 6px;
+  transition: transform 150ms ease;
+}
+
+.hero-logo-button:hover {
+  transform: scale(1.035);
+}
+
+.hero-logo-button:active {
+  transform: scale(0.97);
+}
+
+.pig-status {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  margin-top: 4px;
+  transform: translateX(-50%);
+  color: var(--task-accent);
+  font-size: 0.75rem;
+  line-height: 1.25;
+  white-space: nowrap;
+}
+
+.stack-card[aria-pressed="true"] {
+  border-color: var(--task-accent);
+  background-image: linear-gradient(var(--task-glow), var(--task-glow));
+  box-shadow: 0 0 22px var(--task-glow);
+}
+
+.repo-filter {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  margin-bottom: 0.75rem;
+  padding: 0.2rem 0.6rem;
+  border: 1px solid var(--task-accent);
+  border-radius: 6px;
+  background: var(--task-glow);
+  color: var(--task-accent);
+  font-size: 0.75rem;
+}
+
+.repo-filter button:hover {
+  text-decoration: underline;
+}
+
+.install-snippet {
+  @apply mt-3 flex flex-wrap items-center gap-2 rounded-md border border-line bg-void/60 p-2;
+}
+
+.install-snippet code {
+  flex: 1 1 12rem;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  color: var(--task-accent);
+  font-size: 0.75rem;
+}
+
+.install-snippet button {
+  white-space: nowrap;
+}
+
+.command-palette {
+  width: min(32rem, calc(100% - 2rem));
+  max-height: calc(100% - 2rem);
+  margin: auto;
+  overflow: visible;
+  border: 1px solid var(--task-accent);
+  border-radius: 6px;
+  background: #07111d;
+  color: #e6f1ff;
+  box-shadow: 0 0 34px var(--task-glow);
+}
+
+.command-palette::backdrop {
+  background: rgb(5 8 13 / 82%);
+}
+
+.command-panel {
+  padding: 0.75rem;
+}
+
+.command-search {
+  @apply min-w-0 flex-1 rounded-md border border-line bg-void px-3 py-2;
+}
+
+.command-results {
+  max-height: min(20rem, 55dvh);
+  margin-top: 0.5rem;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-color: var(--task-accent) #05080d;
+}
+
+.command-results [role="option"] {
+  padding: 0.55rem 0.75rem;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 0.875rem;
+}
+
+.command-results [role="option"]:hover,
+.command-results [aria-selected="true"] {
+  background: var(--task-glow);
+  color: var(--task-accent);
+}
+
+@media (max-width: 420px) {
+  .hero-controls-left,
+  .hero-controls-right {
+    gap: 4px;
+  }
+
+  .hero-controls-left {
+    left: 10px;
+  }
+
+  .hero-controls-right {
+    right: 10px;
+  }
+
+  .hero-controls-left .top-pill,
+  .command-trigger {
+    padding-inline: 6px;
+  }
+
+  .top-pill-ogre svg {
+    display: none;
+  }
+
+  .lang-switch-btn {
+    min-width: 30px;
+    padding-inline: 5px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-logo-button:hover,
+  .hero-logo-button:active {
+    transform: none;
+  }
+
+  .ogre-stage-figure {
+    transform: none;
   }
 }

@@ -23,7 +23,9 @@ export function useDadgRepos(): UseDadgReposState {
         }
         setError('Projects are temporarily unavailable. Check GitHub directly.');
       })
-      .finally(() => setLoading(false));
+      .finally(() => {
+        if (!controller.signal.aborted) setLoading(false);
+      });
 
     return () => controller.abort();
   }, []);

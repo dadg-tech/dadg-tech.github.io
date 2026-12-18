@@ -1,4 +1,5 @@
 import type { Locale } from '../i18n/locale';
+import type { TaskTabId } from '../lib/tabs';
 
 export const SITE_LINKS = {
   github: 'https://github.com/dadg-tech',
@@ -10,10 +11,9 @@ export const SITE_COPY: Record<
     title: string;
     metaDescription: string;
     subtitle: string;
-    supporting: string;
     hero: {
-      github: string;
-      projects: string;
+      explore: string;
+      developers: string;
       ogreMode: string;
       logoAlt: string;
       langSwitchLabel: string;
@@ -26,12 +26,13 @@ export const SITE_COPY: Record<
       updatedPrefix: string;
       unknownLanguage: string;
       openOnGithub: (name: string) => string;
-      openProject: (name: string) => string;
+      tabs: Record<TaskTabId, { label: string; description: string }>;
+      disclosure: string;
+      repoLoading: string;
+      repoError: string;
+      repoEmpty: string;
     };
     techStack: {
-      sectionTitle: string;
-    };
-    memeLab: {
       sectionTitle: string;
     };
     footer: string;
@@ -39,66 +40,69 @@ export const SITE_COPY: Record<
 > = {
   en: {
     title: 'DADG Labs',
-    metaDescription:
-      'DADG Labs: Small indie lab building AI tools, web apps, and self-hosted infra — open and accessible by default.',
-    subtitle:
-      'AI tools, web apps, and infra we actually want to use — open and accessible by default.',
-    supporting: 'Small indie lab. We build what we like, ship fast, and keep it open.',
+    metaDescription: 'DADG Labs: we just build what we enjoy and keep it open.',
+    subtitle: 'We just build what we enjoy — and keep it open.',
     hero: {
-      github: 'GitHub',
-      projects: 'Projects',
+      explore: 'Apps',
+      developers: 'Developers',
       ogreMode: 'Ogre Mode',
       logoAlt: 'DADG pixel pig logo',
       langSwitchLabel: 'Switch language',
     },
     projects: {
       sectionTitle: 'What We Build',
-      openSourceTitle: 'Open Source Repositories',
-      viewAll: 'Explore DADG Labs on GitHub',
+      openSourceTitle: 'Open Source',
+      viewAll: 'All repos on GitHub',
       noDescription: 'No description yet.',
       updatedPrefix: 'Updated',
       unknownLanguage: 'Unknown',
       openOnGithub: (name) => `Open ${name} on GitHub`,
-      openProject: (name) => `Open ${name}`,
+      tabs: {
+        everyday: { label: 'Everyday', description: 'Car log & stories' },
+        mac: { label: 'On Mac', description: 'Voice & local AI' },
+        developers: { label: 'Developers', description: 'CLI, MCP & bots' },
+      },
+      disclosure: 'Under the hood',
+      repoLoading: 'Loading repositories…',
+      repoError: 'Repositories are temporarily unavailable.',
+      repoEmpty: 'No repositories to display.',
     },
     techStack: {
       sectionTitle: 'Tech Stack',
-    },
-    memeLab: {
-      sectionTitle: 'Meme Lab',
     },
     footer: 'DADG Labs — building what we like, shipping anyway.',
   },
   ru: {
     title: 'DADG Labs',
-    metaDescription:
-      'DADG Labs: небольшая независимая лаборатория — делаем AI-инструменты, веб-сервисы и self-hosted инфру, открыто и доступно для всех.',
-    subtitle:
-      'AI-инструменты, веб-сервисы и инфра, которыми хочется пользоваться самим — открыто и доступно для всех.',
-    supporting:
-      'Маленькая инди-лаба. Делаем то, что нравится, быстро выкатываем и делимся кодом.',
+    metaDescription: 'DADG Labs: просто делаем в кайф то, что нравится, и делимся кодом.',
+    subtitle: 'Просто делаем в кайф то, что нравится — и делимся кодом.',
     hero: {
-      github: 'GitHub',
-      projects: 'Проекты',
+      explore: 'Сервисы',
+      developers: 'Разработчикам',
       ogreMode: 'Огр-режим',
       logoAlt: 'Пиксельный логотип DADG',
       langSwitchLabel: 'Переключить язык',
     },
     projects: {
       sectionTitle: 'Что мы делаем',
-      openSourceTitle: 'Открытые репозитории',
-      viewAll: 'Смотреть DADG Labs на GitHub',
+      openSourceTitle: 'Открытый код',
+      viewAll: 'Все репозитории на GitHub',
       noDescription: 'Описание пока не добавлено.',
       updatedPrefix: 'Обновлено',
       unknownLanguage: 'Не указан',
       openOnGithub: (name) => `Открыть ${name} на GitHub`,
-      openProject: (name) => `Открыть ${name}`,
+      tabs: {
+        everyday: { label: 'На каждый день', description: 'Авто и сказки' },
+        mac: { label: 'На Mac', description: 'Голос и локальный ИИ' },
+        developers: { label: 'Разработчикам', description: 'CLI, MCP и боты' },
+      },
+      disclosure: 'Под капотом',
+      repoLoading: 'Загружаем репозитории…',
+      repoError: 'Репозитории временно недоступны.',
+      repoEmpty: 'Нет репозиториев для отображения.',
     },
     techStack: {
       sectionTitle: 'Технологии',
-    },
-    memeLab: {
-      sectionTitle: 'Мем-лаба',
     },
     footer: 'DADG Labs — делаем то, что нравится, и всё равно выкатываем в прод.',
   },
