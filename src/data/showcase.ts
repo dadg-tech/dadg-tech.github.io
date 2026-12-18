@@ -33,7 +33,7 @@ export const SHOWCASE_ITEMS: ShowcaseItem[] = [
       ru: 'Telegram Mini App на Go и SQLite с поддержкой MCP.',
     },
     stack: ['Go', 'React', 'SQLite', 'MCP'],
-    href: 'https://dadg-tech.github.io/checkin-mcp/',
+    href: 'https://dev.dadg.ru/checkin-mcp/',
     ctaLabel: { en: 'Connect via MCP', ru: 'Подключить к AI (MCP)' },
   },
   {
@@ -68,7 +68,7 @@ export const SHOWCASE_ITEMS: ShowcaseItem[] = [
       ru: 'Распознавание речи локально через MLX и нативная утилита на Swift.',
     },
     stack: ['Swift', 'Python', 'MLX', 'Apple Silicon'],
-    href: 'https://dadg-tech.github.io/handy-ru-mlx/',
+    href: 'https://dev.dadg.ru/handy-ru-mlx/',
     ctaLabel: { en: 'Setup guide', ru: 'Как установить' },
   },
   {
