@@ -6,7 +6,7 @@
   "scripts": {
     "dev": "vite",
     "typecheck": "tsc --noEmit",
-    "build": "npm run typecheck && vite build",
+    "build": "node scripts/fetch-repos.mjs && npm run typecheck && vite build",
     "build:root": "npm run build && cp -R dist/* .",
     "preview": "vite preview"
   },
