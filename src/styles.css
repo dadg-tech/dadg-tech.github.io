@@ -140,6 +140,53 @@ body:has(.ogre-mode) {
   box-shadow: 0 0 22px rgba(156, 255, 72, 0.15);
 }
 
+.lang-switch {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  z-index: 20;
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  border: 1px solid rgba(76, 128, 166, 0.6);
+  border-radius: 6px;
+  background: rgba(5, 8, 13, 0.82);
+  padding: 3px;
+  backdrop-filter: blur(6px);
+}
+
+.lang-switch-btn {
+  min-width: 40px;
+  border-radius: 4px;
+  padding: 6px 10px;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: rgba(230, 241, 255, 0.68);
+  transition:
+    background-color 150ms ease,
+    color 150ms ease;
+}
+
+.lang-switch-btn:hover {
+  color: #e6f1ff;
+}
+
+.lang-switch-btn.is-active {
+  background: #19aaf4;
+  color: #ffffff;
+}
+
+.ogre-mode .lang-switch {
+  border-color: rgba(156, 255, 72, 0.68);
+}
+
+.ogre-mode .lang-switch-btn.is-active {
+  background: #9cff48;
+  color: #05080d;
+}
+
 .project-card {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;

@@ -1,15 +1,21 @@
+import { SITE_COPY } from '../config/site';
 import { TECH_STACK } from '../data/techStack';
+import type { Locale } from '../i18n/locale';
 import { SectionTitle } from './SectionTitle';
 
-export function TechStack() {
+type TechStackProps = {
+  locale: Locale;
+};
+
+export function TechStack({ locale }: TechStackProps) {
   return (
     <section>
-      <SectionTitle>Tech Stack</SectionTitle>
+      <SectionTitle>{SITE_COPY[locale].techStack.sectionTitle}</SectionTitle>
       <div className="grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-6">
-        {TECH_STACK.map(({ name, Icon }) => (
-          <div className="stack-card" key={name}>
+        {TECH_STACK.map(({ id, name, Icon }) => (
+          <div className="stack-card" key={id}>
             <Icon className="h-10 w-10 text-neon" strokeWidth={1.8} />
-            <span>{name}</span>
+            <span>{name[locale]}</span>
           </div>
         ))}
       </div>

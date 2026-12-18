@@ -1,15 +1,19 @@
 import { ExternalLink, Star } from 'lucide-react';
 import type { GitHubRepo } from '../api/github';
+import { SITE_COPY } from '../config/site';
 import { LANGUAGE_COLORS } from '../data/languageColors';
+import type { Locale } from '../i18n/locale';
 import { formatUpdatedAt } from '../lib/date';
 
 type RepoCardProps = {
   repo: GitHubRepo;
+  locale: Locale;
 };
 
-export function RepoCard({ repo }: RepoCardProps) {
-  const language = repo.language ?? 'Unknown';
-  const color = LANGUAGE_COLORS[language] ?? '#22b8ff';
+export function RepoCard({ repo, locale }: RepoCardProps) {
+  const copy = SITE_COPY[locale].projects;
+  const language = repo.language ?? copy.unknownLanguage;
+  const color = LANGUAGE_COLORS[repo.language ?? ''] ?? '#22b8ff';
 
   return (
     <article className="project-card group">
@@ -18,7 +22,7 @@ export function RepoCard({ repo }: RepoCardProps) {
           {repo.name}
         </h3>
         <p className="mt-3 line-clamp-2 text-sm leading-6 text-ink/72 sm:text-base">
-          {repo.description || 'No description yet.'}
+          {repo.description || copy.noDescription}
         </p>
         <div className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-ink/68">
           <span className="inline-flex items-center gap-2">
@@ -34,13 +38,15 @@ export function RepoCard({ repo }: RepoCardProps) {
             {repo.stargazers_count}
           </span>
           <span className="hidden text-line sm:inline">|</span>
-          <span>Updated {formatUpdatedAt(repo.updated_at)}</span>
+          <span>
+            {copy.updatedPrefix} {formatUpdatedAt(repo.updated_at, locale)}
+          </span>
         </div>
       </div>
       <a
         className="repo-link"
         href={repo.html_url}
-        aria-label={`Open ${repo.name} on GitHub`}
+        aria-label={copy.openOnGithub(repo.name)}
       >
         <ExternalLink className="h-6 w-6" />
       </a>

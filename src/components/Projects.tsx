@@ -1,30 +1,36 @@
 import { ChevronRight, ExternalLink } from 'lucide-react';
-import { SITE_LINKS } from '../config/site';
+import { SITE_COPY, SITE_LINKS } from '../config/site';
 import { SHOWCASE_ITEMS } from '../data/showcase';
 import { useDadgRepos } from '../hooks/useDadgRepos';
+import type { Locale } from '../i18n/locale';
 import { RepoCard } from './RepoCard';
 import { SectionTitle } from './SectionTitle';
 
-export function Projects() {
+type ProjectsProps = {
+  locale: Locale;
+};
+
+export function Projects({ locale }: ProjectsProps) {
   const { repos, loading, error } = useDadgRepos();
+  const copy = SITE_COPY[locale].projects;
 
   return (
     <section id="projects" className="scroll-mt-8">
-      <SectionTitle>What We Build</SectionTitle>
+      <SectionTitle>{copy.sectionTitle}</SectionTitle>
       <div className="grid gap-4 md:grid-cols-2">
         {SHOWCASE_ITEMS.map((item) => (
           <article key={item.id} className="project-card group items-start">
             <div className="min-w-0">
               <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs uppercase tracking-wider text-ink/60">
-                <span>{item.category}</span>
+                <span>{item.category[locale]}</span>
                 <span className="text-line">|</span>
-                <span className="text-neon">{item.status}</span>
+                <span className="text-neon">{item.status[locale]}</span>
               </div>
               <h3 className="mt-2 truncate font-display text-xl font-bold text-neon sm:text-2xl">
-                {item.name}
+                {item.name[locale]}
               </h3>
               <p className="mt-3 text-sm leading-6 text-ink/72 sm:text-base">
-                {item.description}
+                {item.description[locale]}
               </p>
               <div className="mt-4 flex flex-wrap items-center gap-2 text-xs text-ink/68">
                 {item.stack.map((tech) => (
@@ -41,7 +47,7 @@ export function Projects() {
               <a
                 className="repo-link"
                 href={item.href}
-                aria-label={`Open ${item.name}`}
+                aria-label={copy.openProject(item.name[locale])}
               >
                 <ExternalLink className="h-5 w-5" />
               </a>
@@ -53,11 +59,11 @@ export function Projects() {
       {!loading && !error && repos.length > 0 && (
         <div className="mt-10">
           <h3 className="mb-4 font-display text-lg font-bold uppercase tracking-wider text-ink/80">
-            Open Source Repositories
+            {copy.openSourceTitle}
           </h3>
           <div className="space-y-3">
             {repos.map((repo) => (
-              <RepoCard key={repo.id} repo={repo} />
+              <RepoCard key={repo.id} repo={repo} locale={locale} />
             ))}
           </div>
         </div>
@@ -68,7 +74,7 @@ export function Projects() {
           className="inline-flex items-center gap-2 font-mono text-sm font-semibold text-neon transition hover:text-ink"
           href={SITE_LINKS.github}
         >
-          Explore DADG Labs on GitHub
+          {copy.viewAll}
           <ChevronRight className="h-4 w-4" />
         </a>
       </div>
