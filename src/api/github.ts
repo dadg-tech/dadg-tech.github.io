@@ -10,6 +10,12 @@ export type GitHubRepo = {
 };
 
 const REPOS_URL = 'https://api.github.com/orgs/dadg-tech/repos';
+const HIDDEN_REPOS = new Set([
+  '.github',
+  'dadg-tech.github.io',
+  'meowair',
+  'bot-docs',
+]);
 
 export async function fetchDadgRepos(signal?: AbortSignal): Promise<GitHubRepo[]> {
   const response = await fetch(REPOS_URL, {
@@ -26,7 +32,7 @@ export async function fetchDadgRepos(signal?: AbortSignal): Promise<GitHubRepo[]
   const repos = (await response.json()) as GitHubRepo[];
 
   return repos
-    .filter((repo) => !repo.fork)
+    .filter((repo) => !repo.fork && !HIDDEN_REPOS.has(repo.name))
     .sort(
       (a, b) =>
         new Date(b.updated_at).getTime() - new Date(a.updated_at).getTime(),
