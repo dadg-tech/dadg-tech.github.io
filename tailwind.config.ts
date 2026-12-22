@@ -5,11 +5,11 @@ export default {
   theme: {
     extend: {
       colors: {
-        void: '#05080d',
-        panel: '#07111d',
+        void: '#07090D',
+        panel: '#11151E',
         line: '#17324a',
-        neon: '#22b8ff',
-        ink: '#e6f1ff',
+        neon: '#38BDF8',
+        ink: '#F3F7FB',
       },
       fontFamily: {
         mono: ['"IBM Plex Mono"', '"SFMono-Regular"', 'Consolas', 'monospace'],

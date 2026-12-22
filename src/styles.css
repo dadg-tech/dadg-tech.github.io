@@ -10,7 +10,7 @@
 
 html {
   scroll-behavior: smooth;
-  background: #05080d;
+  background: #07090D;
 }
 
 body {
@@ -18,15 +18,15 @@ body {
   min-width: 320px;
   background:
     radial-gradient(circle at 50% 0%, rgba(34, 184, 255, 0.13), transparent 32rem),
-    linear-gradient(180deg, #05080d 0%, #06101b 55%, #05080d 100%);
-  color: #e6f1ff;
+    linear-gradient(180deg, #07090D 0%, #06101b 55%, #07090D 100%);
+  color: #F3F7FB;
   font-family: 'IBM Plex Mono', 'SFMono-Regular', Consolas, monospace;
 }
 
 body:has(.ogre-mode) {
   background:
     radial-gradient(circle at 50% 0%, rgba(156, 255, 72, 0.12), transparent 32rem),
-    linear-gradient(180deg, #05080d 0%, #07130c 55%, #05080d 100%);
+    linear-gradient(180deg, #07090D 0%, #07130c 55%, #07090D 100%);
 }
 
 ::selection {
@@ -40,7 +40,7 @@ body:has(.ogre-mode) {
     linear-gradient(90deg, rgba(34, 184, 255, 0.08) 1px, transparent 1px),
     radial-gradient(circle at 15% 16%, rgba(34, 184, 255, 0.15), transparent 18rem),
     radial-gradient(circle at 88% 18%, rgba(34, 184, 255, 0.1), transparent 14rem),
-    #05080d;
+    #07090D;
   background-size: 56px 56px, 56px 56px, auto, auto, auto;
 }
 
@@ -88,18 +88,18 @@ body:has(.ogre-mode) {
   align-items: center;
   justify-content: center;
   gap: 10px;
-  border-radius: 6px;
+  border-radius: 16px;
   padding: 0 24px;
   font-family: 'IBM Plex Mono', monospace;
   font-size: 16px;
   font-weight: 700;
   line-height: 1;
   transition:
-    transform 180ms ease,
-    border-color 180ms ease,
-    background-color 180ms ease,
-    box-shadow 180ms ease,
-    color 180ms ease;
+    transform 160ms ease,
+    border-color 160ms ease,
+    background-color 160ms ease,
+    box-shadow 160ms ease,
+    color 160ms ease;
 }
 
 .btn:hover {
@@ -107,24 +107,24 @@ body:has(.ogre-mode) {
 }
 
 .btn-primary {
-  background: #19aaf4;
-  color: #ffffff;
-  box-shadow: 0 12px 30px rgba(25, 170, 244, 0.28);
+  background: #38BDF8;
+  color: #092137;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
 }
 
 .btn-primary:hover {
-  background: #35c0ff;
+  background: #78d5ff;
 }
 
 .btn-secondary {
   border: 1px solid rgba(34, 184, 255, 0.9);
-  color: #22b8ff;
+  color: #38BDF8;
   background: rgba(5, 8, 13, 0.7);
 }
 
 .btn-secondary:hover {
-  border-color: #e6f1ff;
-  color: #e6f1ff;
+  border-color: #F3F7FB;
+  color: #F3F7FB;
   box-shadow: 0 0 22px rgba(34, 184, 255, 0.16);
 }
 
@@ -135,8 +135,8 @@ body:has(.ogre-mode) {
 }
 
 .btn-meme:hover {
-  border-color: #e6f1ff;
-  color: #e6f1ff;
+  border-color: #F3F7FB;
+  color: #F3F7FB;
   box-shadow: 0 0 22px rgba(156, 255, 72, 0.15);
 }
 
@@ -176,12 +176,12 @@ body:has(.ogre-mode) {
 }
 
 .lang-switch-btn:hover {
-  color: #e6f1ff;
+  color: #F3F7FB;
 }
 
 .lang-switch-btn.is-active {
-  background: #19aaf4;
-  color: #ffffff;
+  background: #38BDF8;
+  color: #092137;
 }
 
 .ogre-mode .lang-switch {
@@ -190,7 +190,7 @@ body:has(.ogre-mode) {
 
 .ogre-mode .lang-switch-btn.is-active {
   background: #9cff48;
-  color: #05080d;
+  color: #07090D;
 }
 
 .project-card {
@@ -205,10 +205,10 @@ body:has(.ogre-mode) {
     rgba(7, 17, 29, 0.78);
   padding: 22px;
   transition:
-    transform 180ms ease,
-    border-color 180ms ease,
-    box-shadow 180ms ease,
-    background-color 180ms ease;
+    transform 160ms ease,
+    border-color 160ms ease,
+    box-shadow 160ms ease,
+    background-color 160ms ease;
 }
 
 .project-card:hover {
@@ -231,10 +231,10 @@ body:has(.ogre-mode) {
   padding: 20px;
   color: inherit;
   transition:
-    transform 180ms ease,
-    border-color 180ms ease,
-    box-shadow 180ms ease,
-    background-color 180ms ease;
+    transform 160ms ease,
+    border-color 160ms ease,
+    box-shadow 160ms ease,
+    background-color 160ms ease;
 }
 
 .meme-card:hover {
@@ -245,7 +245,7 @@ body:has(.ogre-mode) {
 
 .meme-card h3 {
   margin: 0;
-  color: #22b8ff;
+  color: #38BDF8;
   font-family: 'Space Mono', 'IBM Plex Mono', monospace;
   font-size: 18px;
   font-weight: 700;
@@ -266,7 +266,7 @@ body:has(.ogre-mode) {
   justify-content: center;
   border: 1px solid rgba(34, 184, 255, 0.65);
   border-radius: 6px;
-  color: #22b8ff;
+  color: #38BDF8;
   background: rgba(34, 184, 255, 0.08);
 }
 
@@ -303,16 +303,16 @@ body:has(.ogre-mode) {
   align-items: center;
   justify-content: center;
   border-radius: 6px;
-  color: #22b8ff;
+  color: #38BDF8;
   transition:
-    background-color 180ms ease,
-    color 180ms ease,
-    transform 180ms ease;
+    background-color 160ms ease,
+    color 160ms ease,
+    transform 160ms ease;
 }
 
 .repo-link:hover {
   background: rgba(34, 184, 255, 0.12);
-  color: #e6f1ff;
+  color: #F3F7FB;
   transform: translateX(2px);
 }
 
@@ -336,7 +336,7 @@ body:has(.ogre-mode) {
   display: inline-block;
   width: 0.7em;
   content: '_';
-  color: #22b8ff;
+  color: #38BDF8;
   animation: blink 1s steps(2, start) infinite;
 }
 
@@ -355,15 +355,15 @@ body:has(.ogre-mode) {
   font-weight: 600;
   text-align: center;
   transition:
-    transform 180ms ease,
-    border-color 180ms ease,
-    background-color 180ms ease,
-    box-shadow 180ms ease;
+    transform 160ms ease,
+    border-color 160ms ease,
+    background-color 160ms ease,
+    box-shadow 160ms ease;
 }
 
 .stack-card:hover {
   transform: translateY(-3px);
-  border-color: #e6f1ff;
+  border-color: #F3F7FB;
   background: rgba(10, 29, 47, 0.95);
   box-shadow: 0 0 24px rgba(34, 184, 255, 0.14);
 }
@@ -396,7 +396,7 @@ body:has(.ogre-mode) {
 }
 
 main {
-  --task-accent: #22b8ff;
+  --task-accent: #38BDF8;
   --task-glow: rgba(34, 184, 255, 0.15);
 }
 
@@ -419,7 +419,7 @@ main.ogre-mode {
 .task-tab,
 .demo-chip {
   @apply min-h-11 px-3 py-2;
-  transition: border-color 180ms ease, box-shadow 180ms ease;
+  transition: border-color 160ms ease, box-shadow 160ms ease;
 }
 
 .task-tab {
@@ -489,7 +489,7 @@ main.ogre-mode {
 
 .top-pill:hover {
   border-color: var(--task-accent);
-  color: #e6f1ff;
+  color: #F3F7FB;
 }
 
 .top-pill.is-active {
@@ -506,7 +506,7 @@ main.ogre-mode {
 
 .top-pill-ogre.is-active {
   background: #9cff48;
-  color: #05080d;
+  color: #07090D;
   border-color: #9cff48;
   box-shadow: 0 0 22px rgba(156, 255, 72, 0.32);
 }
@@ -636,7 +636,7 @@ main.ogre-mode {
   border: 1px solid var(--task-accent);
   border-radius: 6px;
   background: #07111d;
-  color: #e6f1ff;
+  color: #F3F7FB;
   box-shadow: 0 0 34px var(--task-glow);
 }
 
@@ -657,7 +657,7 @@ main.ogre-mode {
   margin-top: 0.5rem;
   overflow-y: auto;
   overscroll-behavior: contain;
-  scrollbar-color: var(--task-accent) #05080d;
+  scrollbar-color: var(--task-accent) #07090D;
 }
 
 .command-results [role="option"] {
@@ -707,6 +707,9 @@ main.ogre-mode {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .btn { transition: none; }
+  .btn:hover,
   .hero-logo-button:hover,
   .hero-logo-button:active {
     transform: none;
