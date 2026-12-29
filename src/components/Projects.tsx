@@ -133,12 +133,6 @@ function ShowcaseCard({ item, locale }: { item: ShowcaseItem; locale: Locale }) 
         ))}
       </ul>
       {item.installCmd && <InstallSnippet command={item.installCmd} locale={locale} />}
-      {item.href && item.ctaLabel && (
-        <a className="mt-3 inline-flex items-center gap-2 text-sm font-semibold text-neon hover:underline" href={item.href}>
-          {item.ctaLabel[locale]}
-          <ExternalLink className="h-4 w-4 shrink-0" aria-hidden="true" />
-        </a>
-      )}
     </>
   );
 
@@ -151,6 +145,20 @@ function ShowcaseCard({ item, locale }: { item: ShowcaseItem; locale: Locale }) 
         </div>
         <h3 className="mt-2 font-display text-xl font-bold text-neon sm:text-2xl">{item.name[locale]}</h3>
         <p className="mt-2 text-sm leading-6 text-ink/80">{item.description[locale]}</p>
+        {item.links && item.links.length > 0 && (
+          <div className="mt-3 flex flex-wrap gap-x-4 gap-y-2">
+            {item.links.map((link) => (
+              <a
+                key={link.href}
+                className="inline-flex items-center gap-1.5 text-sm font-semibold text-neon hover:underline"
+                href={link.href}
+              >
+                {link.label[locale]}
+                <ExternalLink className="h-4 w-4 shrink-0" aria-hidden="true" />
+              </a>
+            ))}
+          </div>
+        )}
         {item.tab === 'developers' ? (
           <div className="mt-4 border-t border-line pt-3">{details}</div>
         ) : (

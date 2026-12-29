@@ -1,6 +1,6 @@
 # DADG Labs Landing Page
 
-Public landing page for the `dadg-tech` GitHub organization.
+Public landing page for the `dadg-tech` GitHub organization — live at https://dev.dadg.ru/.
 
 ## Stack
 
@@ -49,7 +49,7 @@ npm run preview
 
 ## GitHub Pages Deployment
 
-This repository is prepared for deployment as `dadg-tech.github.io`.
+This repository is prepared for deployment at https://dev.dadg.ru/ (source: `https://github.com/dadg-tech/dadg-tech.github.io`).
 
 1. Push the project to `https://github.com/dadg-tech/dadg-tech.github.io`.
 2. In GitHub, open repository settings.

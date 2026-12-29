@@ -30,6 +30,22 @@ export function compareReposByActivity(a: GitHubRepo, b: GitHubRepo): number {
   return Date.parse(getRepoActivity(b)) - Date.parse(getRepoActivity(a)) || a.id - b.id;
 }
 
+const LEGACY_HOST = 'dadg-tech.github.io';
+const SITE_ORIGIN = 'https://dev.dadg.ru';
+
+function normalizeHomepage(homepage: string | null): string | null {
+  if (!homepage) return null;
+  try {
+    const url = new URL(homepage);
+    if (url.hostname === LEGACY_HOST) {
+      return `${SITE_ORIGIN}${url.pathname}${url.search}${url.hash}`;
+    }
+    return url.href;
+  } catch {
+    return homepage;
+  }
+}
+
 function normalizeRepos(raw: unknown): GitHubRepo[] | null {
   if (!Array.isArray(raw)) return null;
   return raw
@@ -46,7 +62,7 @@ function normalizeRepos(raw: unknown): GitHubRepo[] | null {
       name: item.name as string,
       description: typeof item.description === 'string' ? item.description : null,
       html_url: item.html_url as string,
-      homepage: typeof item.homepage === 'string' ? item.homepage : null,
+      homepage: normalizeHomepage(typeof item.homepage === 'string' ? item.homepage : null),
       fork: Boolean(item.fork),
       language: typeof item.language === 'string' ? item.language : null,
       stargazers_count: typeof item.stargazers_count === 'number' ? item.stargazers_count : 0,

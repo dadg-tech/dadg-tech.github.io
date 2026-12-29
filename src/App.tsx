@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import type { GitHubRepo } from './api/github';
 import { CommandPalette } from './components/CommandPalette';
 import { Footer } from './components/Footer';
 import { Hero } from './components/Hero';
@@ -9,24 +10,28 @@ import { useDadgRepos } from './hooks/useDadgRepos';
 import { SITE_COPY } from './config/site';
 import {
   getInitialLocale,
+  getLocaleHref,
   persistLocale,
   type Locale,
 } from './i18n/locale';
 import { getInitialTaskTab, syncTaskTabToUrl, type TaskTabId } from './lib/tabs';
 
 const AUDIO_VOLUME = 0.32;
-const RICKROLL_URL = 'https://www.youtube.com/watch?v=dQw4w9WgXcQ';
-const RICKROLL_CHANCE = 0.25;
 
-export function App() {
+type AppProps = {
+  initialLocale?: Locale;
+  initialRepos?: GitHubRepo[];
+};
+
+export function App({ initialLocale, initialRepos }: AppProps = {}) {
   const [ogreMode, setOgreMode] = useState(false);
   const [musicPlaying, setMusicPlaying] = useState(false);
   const [musicMuted, setMusicMuted] = useState(false);
-  const [locale, setLocale] = useState<Locale>(getInitialLocale);
-  const [activeTab, setActiveTab] = useState<TaskTabId>(getInitialTaskTab);
+  const [locale, setLocale] = useState<Locale>(() => getInitialLocale(initialLocale));
+  const [activeTab, setActiveTab] = useState<TaskTabId>('everyday');
 
   const [paletteOpen, setPaletteOpen] = useState(false);
-  const { repos, loading, error } = useDadgRepos();
+  const { repos, loading, error } = useDadgRepos(initialRepos);
   const { heroRef, prepareAudio } = useAudioBeat(ogreMode && musicPlaying);
   const audioRef = useRef<HTMLAudioElement | null>(null);
 
@@ -43,8 +48,8 @@ export function App() {
   }, []);
 
   useEffect(() => {
-    syncTaskTabToUrl(activeTab);
-  }, [activeTab]);
+    setActiveTab(getInitialTaskTab());
+  }, []);
 
   useEffect(() => {
     const handlePopState = () => {
@@ -57,6 +62,7 @@ export function App() {
   useEffect(() => {
     persistLocale(locale);
     document.documentElement.lang = locale;
+    document.title = SITE_COPY[locale].pageTitle;
     const meta = document.querySelector('meta[name="description"]');
     if (meta) {
       meta.setAttribute('content', SITE_COPY[locale].metaDescription);
@@ -69,6 +75,11 @@ export function App() {
       audioRef.current = null;
     };
   }, []);
+
+  function selectTab(tab: TaskTabId) {
+    setActiveTab(tab);
+    syncTaskTabToUrl(tab);
+  }
 
   function ensureAudio() {
     if (!audioRef.current) {
@@ -114,21 +125,10 @@ export function App() {
     }
   }
 
-  function maybeRickroll() {
-    if (Math.random() >= RICKROLL_CHANCE) return;
-    const popup = window.open(RICKROLL_URL, '_blank');
-    if (popup) {
-      popup.opener = null;
-    } else {
-      window.location.assign(RICKROLL_URL);
-    }
-  }
-
-  function handleSelectTab(tab: TaskTabId) {
-    if (tab === 'developers') {
-      maybeRickroll();
-    }
-    setActiveTab(tab);
+  function handleChangeLocale(nextLocale: Locale) {
+    if (nextLocale === locale) return;
+    persistLocale(nextLocale);
+    window.location.assign(getLocaleHref(nextLocale));
   }
 
   return (
@@ -142,8 +142,7 @@ export function App() {
         <Hero
           locale={locale}
           onOpenPalette={() => setPaletteOpen(true)}
-          onChangeLocale={setLocale}
-          onSelectDevelopers={() => handleSelectTab('developers')}
+          onSelectDevelopers={() => selectTab('developers')}
           ogreMode={ogreMode}
           onToggleOgreMode={handleToggleOgreMode}
           musicPlaying={musicPlaying}
@@ -152,7 +151,7 @@ export function App() {
         <Projects
           locale={locale}
           activeTab={activeTab}
-          onChangeTab={handleSelectTab}
+          onChangeTab={selectTab}
           repos={repos}
           loading={loading}
           error={error}
@@ -167,9 +166,9 @@ export function App() {
         onClose={() => setPaletteOpen(false)}
         onToggleOgreMode={handleToggleOgreMode}
         onToggleMusic={handleToggleMusic}
-        onChangeLocale={setLocale}
+        onChangeLocale={handleChangeLocale}
         onSelectProject={(tab) => {
-          setActiveTab(tab);
+          selectTab(tab);
           document.getElementById('projects')?.scrollIntoView();
         }}
       />
