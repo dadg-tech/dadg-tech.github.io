@@ -1,5 +1,5 @@
 import { existsSync } from 'node:fs';
-import { mkdir, writeFile } from 'node:fs/promises';
+import { mkdir, readFile, writeFile } from 'node:fs/promises';
 
 const REPOS_URL = 'https://api.github.com/orgs/dadg-tech/repos?per_page=100';
 const HIDDEN_REPOS = new Set(['.github', 'dadg-tech.github.io', 'meowair', 'bot-docs']);
@@ -10,7 +10,11 @@ function sanitizeHomepage(homepage) {
   if (typeof homepage !== 'string' || !/^https?:\/\//i.test(homepage.trim())) return null;
   try {
     const url = new URL(homepage.trim());
-    return url.protocol === 'http:' || url.protocol === 'https:' ? url.href : null;
+    if (url.protocol !== 'http:' && url.protocol !== 'https:') return null;
+    if (url.hostname === 'dadg-tech.github.io') {
+      return `https://dev.dadg.ru${url.pathname}${url.search}${url.hash}`;
+    }
+    return url.href;
   } catch {
     return null;
   }
@@ -46,6 +50,11 @@ async function main() {
     repos = await fetchRepos();
   } catch (error) {
     if (!existsSync(snapshot)) throw error;
+    const existing = JSON.parse(await readFile(snapshot, 'utf8'));
+    const sanitized = Array.isArray(existing.repos)
+      ? existing.repos.map((repo) => ({ ...repo, homepage: sanitizeHomepage(repo.homepage) }))
+      : [];
+    await writeFile(snapshot, JSON.stringify({ ...existing, repos: sanitized }, null, 2) + '\n');
     console.warn(`Keeping existing repo snapshot (${error.message}).`);
     return;
   }

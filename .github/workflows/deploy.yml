@@ -35,10 +35,7 @@ jobs:
         run: npm run build
 
       - name: Verify production HTML
-        run: |
-          test -f dist/index.html
-          ! grep -q '/main.tsx' dist/index.html
-          ! grep -q '/src/main.tsx' dist/index.html
+        run: npm run verify:seo
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
