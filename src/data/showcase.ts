@@ -1,6 +1,11 @@
 import type { Locale } from '../i18n/locale';
 import type { TaskTabId } from '../lib/tabs';
 
+export type ShowcaseLink = {
+  href: string;
+  label: Record<Locale, string>;
+};
+
 export type ShowcaseItem = {
   id: string;
   tab: TaskTabId;
@@ -8,9 +13,8 @@ export type ShowcaseItem = {
   description: Record<Locale, string>;
   platform: Record<Locale, string>;
   status: Record<Locale, string>;
-  href?: string;
+  links?: ShowcaseLink[];
   installCmd?: string;
-  ctaLabel?: Record<Locale, string>;
   techSummary: Record<Locale, string>;
   stack: string[];
 };
@@ -33,8 +37,10 @@ export const SHOWCASE_ITEMS: ShowcaseItem[] = [
       ru: 'Telegram Mini App на Go и SQLite с поддержкой MCP.',
     },
     stack: ['Go', 'React', 'SQLite', 'MCP'],
-    href: 'https://dev.dadg.ru/checkin-mcp/',
-    ctaLabel: { en: 'Connect via MCP', ru: 'Подключить к AI (MCP)' },
+    links: [
+      { href: 'https://drivein.dadg.ru/', label: { en: 'Open Check-in', ru: 'Открыть Чек-ин' } },
+      { href: 'https://dev.dadg.ru/checkin-mcp/', label: { en: 'Connect via MCP', ru: 'Подключить к AI (MCP)' } },
+    ],
   },
   {
     id: 'skazka-obo-mne',
@@ -53,23 +59,64 @@ export const SHOWCASE_ITEMS: ShowcaseItem[] = [
     stack: ['TypeScript', 'Next.js', 'FastAPI', 'Cloudflare'],
   },
   {
-    id: 'local-ai-macos',
-    installCmd: 'git clone https://github.com/dadg-tech/handy-ru-mlx.git',
+    id: 'shotsnap',
     tab: 'mac',
-    name: { en: 'Local AI & macOS', ru: 'Локальный ИИ и macOS' },
+    name: { en: 'ShotSnap', ru: 'ShotSnap' },
     description: {
-      en: 'Offline voice dictation (handy-ru-mlx) and local model monitor (LocalLLMBar).',
-      ru: 'Офлайн-диктовка handy-ru-mlx и монитор локальных моделей LocalLLMBar.',
+      en: 'Pure Swift 6 + AppKit macOS screenshot and clip recorder.',
+      ru: 'Скриншоты и запись клипов на macOS на чистом Swift 6 и AppKit.',
+    },
+    platform: { en: 'macOS', ru: 'macOS' },
+    status: active,
+    installCmd: 'brew install --cask dadg-tech/tap/shotsnap',
+    techSummary: {
+      en: 'Native AppKit capture tool installed via Homebrew cask.',
+      ru: 'Нативный инструмент захвата на AppKit, устанавливается через Homebrew cask.',
+    },
+    stack: ['Swift', 'AppKit', 'macOS', 'Homebrew'],
+    links: [
+      { href: 'https://dev.dadg.ru/ShotSnap/', label: { en: 'Product page', ru: 'Страница приложения' } },
+      { href: 'https://github.com/dadg-tech/ShotSnap', label: { en: 'GitHub', ru: 'GitHub' } },
+    ],
+  },
+  {
+    id: 'handy-ru-mlx',
+    tab: 'mac',
+    name: { en: 'handy-ru-mlx', ru: 'handy-ru-mlx' },
+    description: {
+      en: 'Offline Russian/English developer voice dictation on Apple Silicon with MLX.',
+      ru: 'Офлайн-диктовка для разработчиков на русском и английском на Apple Silicon через MLX.',
     },
     platform: { en: 'Apple Silicon', ru: 'Apple Silicon' },
     status: active,
+    installCmd: 'git clone https://github.com/dadg-tech/handy-ru-mlx.git',
     techSummary: {
-      en: 'On-device MLX transcription and native Swift menu bar app.',
-      ru: 'Распознавание речи локально через MLX и нативная утилита на Swift.',
+      en: 'On-device Whisper transcription through MLX.',
+      ru: 'Локальное распознавание речи Whisper через MLX.',
     },
-    stack: ['Swift', 'Python', 'MLX', 'Apple Silicon'],
-    href: 'https://dev.dadg.ru/handy-ru-mlx/',
-    ctaLabel: { en: 'Setup guide', ru: 'Как установить' },
+    stack: ['Python', 'MLX', 'Apple Silicon', 'Whisper'],
+    links: [
+      { href: 'https://dev.dadg.ru/handy-ru-mlx/', label: { en: 'Setup guide', ru: 'Как установить' } },
+    ],
+  },
+  {
+    id: 'local-llm-bar',
+    tab: 'mac',
+    name: { en: 'LocalLLMBar', ru: 'LocalLLMBar' },
+    description: {
+      en: 'Native macOS Apple Silicon menubar monitor for local MLX, Ollama, llama.cpp & LM Studio models.',
+      ru: 'Нативный монитор локальных моделей MLX, Ollama, llama.cpp и LM Studio в меню-баре macOS на Apple Silicon.',
+    },
+    platform: { en: 'macOS · Apple Silicon', ru: 'macOS · Apple Silicon' },
+    status: active,
+    techSummary: {
+      en: 'Swift menu bar app polling local model runtimes.',
+      ru: 'Приложение на Swift для строки меню, опрашивающее локальные рантаймы моделей.',
+    },
+    stack: ['Swift', 'macOS', 'MLX', 'Ollama'],
+    links: [
+      { href: 'https://github.com/dadg-tech/LocalLLMBar', label: { en: 'GitHub', ru: 'Открыть на GitHub' } },
+    ],
   },
   {
     id: 'local-kb-suite',
@@ -87,8 +134,9 @@ export const SHOWCASE_ITEMS: ShowcaseItem[] = [
       ru: 'Полнотекстовый и векторный поиск в SQLite через CLI и MCP.',
     },
     stack: ['Node.js', 'SQLite', 'Python', 'MCP'],
-    href: 'https://github.com/dadg-tech/local-kb',
-    ctaLabel: { en: 'GitHub', ru: 'Открыть на GitHub' },
+    links: [
+      { href: 'https://github.com/dadg-tech/local-kb', label: { en: 'GitHub', ru: 'Открыть на GitHub' } },
+    ],
   },
   {
     id: 'ai-mcp-tools',
@@ -106,8 +154,10 @@ export const SHOWCASE_ITEMS: ShowcaseItem[] = [
       ru: 'Плагин Codex с MCP-сервером для поиска по каталогу и ссылок на корзину.',
     },
     stack: ['Go', 'TypeScript', 'Codex', 'MCP'],
-    href: 'https://github.com/dadg-tech/vkusvill-codex-marketplace#установка-через-codex',
-    ctaLabel: { en: 'Install plugin (RU guide)', ru: 'Установить плагин' },
+    links: [
+      { href: 'https://dev.dadg.ru/vkusvill-codex-marketplace/', label: { en: 'Docs', ru: 'Страница плагина' } },
+      { href: 'https://github.com/dadg-tech/vkusvill-codex-marketplace#установка-через-codex', label: { en: 'GitHub', ru: 'Установить плагин' } },
+    ],
   },
   {
     id: 'self-hosted-infra',
@@ -125,7 +175,8 @@ export const SHOWCASE_ITEMS: ShowcaseItem[] = [
       ru: 'Бот на Go в Docker Compose с постоянным томом SQLite.',
     },
     stack: ['Go', 'SQLite', 'Docker', 'GitHub Actions'],
-    href: 'https://github.com/dadg-tech/tg-support-bot#quick-start-with-docker-compose',
-    ctaLabel: { en: 'Deploy guide', ru: 'Как развернуть' },
+    links: [
+      { href: 'https://github.com/dadg-tech/tg-support-bot#quick-start-with-docker-compose', label: { en: 'Deploy guide', ru: 'Как развернуть' } },
+    ],
   },
 ];

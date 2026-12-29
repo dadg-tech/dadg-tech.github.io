@@ -162,7 +162,7 @@ export function CommandPalette({
           <button type="button" className="top-pill" aria-label={ru ? 'Закрыть' : 'Close'} onClick={onClose}>×</button>
         </div>
         <ul className="command-results" id="command-results" role="listbox" aria-label={label}>
-          {matches.map((command) => (
+          {open && matches.map((command) => (
             <li
               key={command.id}
               id={`command-${command.id}`}
@@ -175,7 +175,7 @@ export function CommandPalette({
             </li>
           ))}
         </ul>
-        {matches.length === 0 && (
+        {open && matches.length === 0 && (
           <p role="status" className="px-2 py-3 text-sm text-ink/80">
             {ru ? 'Ничего не найдено.' : 'No commands found.'}
           </p>

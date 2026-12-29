@@ -13,8 +13,8 @@ export type UseDadgReposState = {
   error: string | null;
 };
 
-export function useDadgRepos(): UseDadgReposState {
-  const [cachedRepos] = useState(getCachedRepos);
+export function useDadgRepos(initialRepos?: GitHubRepo[]): UseDadgReposState {
+  const [cachedRepos] = useState(() => initialRepos ?? getCachedRepos());
   const [state, setState] = useState<UseDadgReposState>(() => ({
     repos: cachedRepos ?? [],
     loading: cachedRepos === null,
